@@ -1,0 +1,90 @@
+{
+  "name": "deskvault-rdm",
+  "version": "1.0.0",
+  "description": "Personal Remote Desktop Manager (RDP / SSH / SFTP / VNC / Web)",
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "build:rdp": "powershell -ExecutionPolicy Bypass -File native/rdp-host/build.ps1",
+    "build:pty": "powershell -ExecutionPolicy Bypass -File native/pty-host/build.ps1",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:renderer": "vite build",
+    "build": "npm run build:rdp && npm run build:pty && npm run build:electron && npm run build:renderer",
+    "dev:renderer": "vite",
+    "dev:electron": "tsc -p tsconfig.electron.json && wait-on http://127.0.0.1:5173 && electron .",
+    "dev": "concurrently -k \"npm run dev:renderer\" \"npm run dev:electron\"",
+    "start": "npm run build:electron && npm run build:renderer && electron .",
+    "pack:win": "npm run build && electron-builder --win portable --x64"
+  },
+  "dependencies": {
+    "@novnc/novnc": "^1.5.0",
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/addon-search": "^0.16.0",
+    "@xterm/addon-web-links": "^0.11.0",
+    "@xterm/xterm": "^5.5.0",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sql.js": "^1.12.0",
+    "ssh2": "^1.16.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/sql.js": "^1.4.9",
+    "@types/ssh2": "^1.15.0",
+    "@types/ws": "^8.5.13",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.deskvault.rdm",
+    "productName": "DeskVault RDM",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native/rdp-host/RdpHost.exe",
+        "to": "rdp-host/RdpHost.exe"
+      },
+      {
+        "from": "native/pty-host/PtyHost.exe",
+        "to": "pty-host/PtyHost.exe"
+      },
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "DeskVault-RDM-Portable-x64.exe"
+    }
+  }
+}

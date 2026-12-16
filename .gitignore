@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-electron/
+release/
+native/rdp-host/*.exe
+native/pty-host/*.exe
+
+# Local databases, backups, secrets & logs
+*.sqlite
+*.sqlite-tmp
+*.db
+*.dvault
+*.rdm
+*.log
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

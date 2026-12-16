@@ -1,0 +1,93 @@
+@import "@xterm/xterm/css/xterm.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+.xterm {
+  height: 100%;
+  padding: 6px;
+}
+
+/* Unified Light Mode Overrides for dialogs, inputs & toolbars (keeps terminal canvas dark) */
+html:not(.dark) .fixed .bg-slate-900,
+html:not(.dark) .fixed .bg-slate-900\/95 {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+html:not(.dark) .fixed .bg-slate-950,
+html:not(.dark) .fixed .bg-slate-950\/60,
+html:not(.dark) .fixed .bg-slate-950\/70,
+html:not(.dark) .fixed .bg-slate-950\/80,
+html:not(.dark) .fixed .bg-slate-950\/40,
+html:not(.dark) .fixed .bg-slate-950\/50 {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+html:not(.dark) .fixed .border-slate-700,
+html:not(.dark) .fixed .border-slate-800 {
+  border-color: #cbd5e1 !important;
+}
+
+html:not(.dark) .fixed .text-slate-100,
+html:not(.dark) .fixed .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html:not(.dark) .fixed .text-slate-300 {
+  color: #334155 !important;
+}
+
+html:not(.dark) .fixed .text-slate-400 {
+  color: #475569 !important;
+}
+
+html:not(.dark) .fixed .bg-slate-800 {
+  background-color: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+html:not(.dark) .fixed input,
+html:not(.dark) .fixed select,
+html:not(.dark) .fixed textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
