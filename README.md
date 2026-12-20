@@ -2,7 +2,9 @@
 
 一款面向个人运维、开发者与多主机管理场景的一体化桌面远程连接管理工具（Windows 桌面端），基于 **Electron + React + TypeScript + 原生 Windows ActiveX / ConPTY** 构建。
 
-> 直接下载绿色便携版：前往右侧 [Releases](https://github.com/Berg-E5/deskvault/releases) 下载 `DeskVault-RDM-Portable-x64.exe`，双击即用，无需安装任何运行环境。
+> 直接下载成品：前往右侧 [Releases](https://github.com/Berg-E5/deskvault/releases) 下载：
+> - **标准安装版（推荐）**：`DeskVault-RDM-Setup-1.0.0-x64.exe`（支持自定义安装目录、开始菜单/桌面快捷方式与标准卸载）
+> - **绿色便携版**：`DeskVault-RDM-Portable-x64.exe`（免安装，拷到 U 盘双击即用）
 
 ---
 
@@ -50,11 +52,13 @@ npm run build
 npm start
 ```
 
-### 打包 Windows 绿色便携版
+### 打包 Windows 安装版与绿色便携版
 ```bash
 npm run pack:win
 ```
-打包产物位于 `release/DeskVault-RDM-Portable-x64.exe` 与 `release/win-unpacked/DeskVault RDM.exe`。
+打包产物位于：
+- 安装版：`release/DeskVault-RDM-Setup-1.0.0-x64.exe`
+- 便携版：`release/DeskVault-RDM-Portable-x64.exe`
 
 ---
 
